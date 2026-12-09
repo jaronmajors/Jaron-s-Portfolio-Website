@@ -34,16 +34,6 @@ if ('IntersectionObserver' in window) {
 }
 
 // ---------------------------------------------------------------------------
-// Title block "rev." date — last updated stamp
-// ---------------------------------------------------------------------------
-const revDate = document.getElementById('rev-date');
-if (revDate) {
-  const d = new Date();
-  const opts = { year: 'numeric', month: 'short', day: '2-digit' };
-  revDate.textContent = d.toLocaleDateString('en-US', opts);
-}
-
-// ---------------------------------------------------------------------------
 // Sticky header — solidifies on scroll (after the hero, where there is one)
 // ---------------------------------------------------------------------------
 const stickyHeader = document.querySelector('.titleblock, .article-header');
