@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Magnetically Actuated Polymers — Jaron Majors</title>
+<meta name="description" content="Sponsored project: a benchtop induction heater that folds shape memory polymers at precise hinge lines using localized magnetic induction heating.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171B" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=9">
+</head>
+<body>
+
+<div class="reg reg--tl" aria-hidden="true"></div>
+<div class="reg reg--tr" aria-hidden="true"></div>
+<div class="reg reg--bl" aria-hidden="true"></div>
+<div class="reg reg--br" aria-hidden="true"></div>
+
+<header class="article-header">
+  <a href="../index.html#projects">← Back to projects</a>
+  <a href="../index.html">Jaron Majors</a>
+</header>
+
+<main class="article">
+  <span class="article-eyebrow">Page 2 · Project</span>
+  <h1 class="article-title">Magnetically Actuated Polymers</h1>
+
+  <div class="article-meta-row">
+    <span class="meta-pill">Sponsored Project</span>
+    <span class="meta-pill">Team CalPolymers</span>
+    <span class="meta-pill">Sponsor: Dr. Leily Majidi</span>
+    <span class="meta-pill">San Luis Obispo, CA</span>
+    <span class="meta-pill">January – December 2026</span>
+  </div>
+
+  <div class="article-layout">
+    <div class="article-main">
+
+      <section class="article-section">
+        <h2>The Problem</h2>
+        <p>
+          Shape memory polymers (SMPs) change shape when they're heated past their glass transition
+          temperature. For polystyrene, that's about 103&nbsp;°C. Dr. Leily Majidi's Advanced
+          Materials Lab at Cal Poly studies how to make SMP sheets fold themselves into useful
+          shapes. The usual heating methods, infrared and Joule heating, give little control over
+          <em>where</em> the heat goes, and that limits how complex the folds can be.
+        </p>
+        <p>
+          Magnetic induction is a way around that. An alternating magnetic field heats a thin
+          ferrous strip bonded to the polymer through eddy currents and hysteresis loss. The
+          polymer softens and shrinks only under the strip, which turns it into a hinge. Place the
+          strips where you want the folds and the sheet folds along those lines. The lab had no
+          compact device for doing this, so our four-person team was asked to deliver three
+          things: a repeatable way to make magnetically responsive polymer samples, a safe and
+          controllable benchtop induction heater, and the testing and data pipeline to measure
+          how the samples fold.
+        </p>
+      </section>
+
+      <section class="article-section">
+        <h2>The Design</h2>
+        <p>
+          The final system breaks into three subassemblies plus the polymer samples.
+        </p>
+        <ul class="article-list">
+          <li><strong>Coil subassembly:</strong> a flat "pancake" coil of hand-wound 100/38 copper Litz wire laid into a parametric spiral trench in a 3D-printed polycarbonate housing. We sized the spiral with Wheeler's approximation to match the inductance of the stock coil that shipped with the driver module, and it measured 5.5&nbsp;µH. A Macor ceramic plate sits over the coil as the sample surface. The plate's thickness was a tradeoff between protecting the housing from heat and keeping the sample close enough to the field.</li>
+          <li><strong>Power electronics:</strong> a programmable Riden RD6018 DC supply drives a 1000&nbsp;W-rated zero-voltage-switching (ZVS) module, which turns DC into the high-frequency AC that runs the coil. A high-inrush rocker switch on the housing acts as the emergency stop. It cuts output in about 0.25&nbsp;s.</li>
+          <li><strong>Data collection:</strong> a FLIR C8 thermal camera on a custom printed mount looks straight down at the sample, and a phone in a second mount films the fold from the side. A Python and OpenCV script tracks the sample's edges frame by frame, measures the bend angle, and syncs it with the thermal data to plot angle and bend rate against time and temperature.</li>
+          <li><strong>Samples:</strong> a 1.5″&nbsp;×&nbsp;0.5″ polystyrene strip with a 0.1″&nbsp;×&nbsp;0.5″ strip of 0.0015″ low-carbon steel foil attached with Kapton tape. Adding more foil strips adds more hinges.</li>
+        </ul>
+      </section>
+
+      <section class="article-section">
+        <h2>Build &amp; Iteration</h2>
+        <p>
+          Not much of the plan survived testing unchanged. A few of the bigger pivots:
+        </p>
+        <ul class="article-list">
+          <li><strong>Receiver material:</strong> our first plan was Fe₃O₄ nanoparticles mixed into an acrylic primer coating. It didn't heat enough to fold anything, so we switched to thin steel foil, which turned out to be the most effective and repeatable option.</li>
+          <li><strong>Coil wire:</strong> the CDR design called for solid copper wire, but it kept springing out of the trench during winding. Litz wire stayed seated and let us wind a tighter coil for more localized heating.</li>
+          <li><strong>Housing material:</strong> early PLA coil housings deformed and melted near the coil, so the coil mount moved to polycarbonate. The rest of the housing stayed PLA, and the camera mount legs are PET-G.</li>
+          <li><strong>Fasteners near the field:</strong> anything metal near the coil heats up, so the ceramic plate and module cover are held with nylon screws in brass heat-set inserts. That also made the plate removable for service instead of epoxied in place.</li>
+          <li><strong>Operator's manual:</strong> we wrote a full manual covering setup, sample prep, data collection, and the emergency shutdown sequence, so the lab can keep using the device after our team is gone.</li>
+        </ul>
+      </section>
+
+      <section class="article-section">
+        <h2>Results</h2>
+        <p>
+          The prototype fully or partially met every acceptance criterion in our design
+          verification plan. Folds formed only under the steel strips, along both one and two
+          axes, which confirmed that induction can drive localized, programmable SMP folding.
+        </p>
+        <div class="article-meta-row">
+          <span class="meta-pill">11.05″ × 5.40″ × 2.80″</span>
+          <span class="meta-pill">3.39 lb</span>
+          <span class="meta-pill">45–50 W operating power</span>
+          <span class="meta-pill">$1,093 total (budget $3,000)</span>
+          <span class="meta-pill">Electronics stable near 50 °C</span>
+        </div>
+        <ul class="article-list">
+          <li>On a representative single-hinge run, the sample heated from 27&nbsp;°C to just over 100&nbsp;°C in about 800&nbsp;s. It stayed flat until roughly 90&nbsp;°C, then bent quickly. Bend rate peaked at 0.34&nbsp;°/s near 103&nbsp;°C, and the sample finished at a 65° bend at 105&nbsp;°C.</li>
+          <li>A sample with two foil strips folded at both hinges into a U-shape. A full 3D box fold is still the next goal.</li>
+          <li>Heating took 10–15 minutes instead of the 5-minute target. Our own analysis had predicted that the ceramic plate would be the main heat sink. Below 16&nbsp;V nothing happened, and above 20&nbsp;V the plate got hot enough to warp the whole sample, so 18&nbsp;V / 10&nbsp;A was the working setting.</li>
+        </ul>
+        <p>
+          For a future team, the biggest gains are in heating speed: shrink the gap between coil
+          and sample, refine the coil geometry, and add closed-loop temperature control so users
+          can set an exact target and the device shuts itself off.
+        </p>
+      </section>
+
+      <section class="article-section">
+        <h2>Skills &amp; What I Learned</h2>
+        <p>
+          This was the first project I carried from a sponsor's problem statement all the way to a
+          delivered, documented device, through a scope of work and
+          preliminary, critical, and final design reviews. It also took me well outside pure
+          mechanical work, into electromagnetics, power electronics, and image-based data
+          collection, and it showed me how much of engineering is reacting quickly when the
+          planned approach doesn't work on the bench.
+        </p>
+        <div class="article-meta-row">
+          <span class="meta-pill">Induction Heating</span>
+          <span class="meta-pill">CAD (Fusion 360, SolidWorks)</span>
+          <span class="meta-pill">3D Printing (PC, PET-G, PLA)</span>
+          <span class="meta-pill">Heat Transfer &amp; EM Analysis</span>
+          <span class="meta-pill">Power Electronics Integration</span>
+          <span class="meta-pill">Thermal Imaging</span>
+          <span class="meta-pill">Python / OpenCV</span>
+          <span class="meta-pill">Design Verification</span>
+          <span class="meta-pill">Technical Documentation</span>
+          <span class="meta-pill">Sponsor Communication</span>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="article-photos">
+      <figure class="article-photo">
+        <img loading="lazy" decoding="async" src="../assets/img/projects/polymers/01.jpg" alt="Test bench with the induction heater, thermal camera on its mount, side-view phone camera, and a laptop showing live thermal imaging">
+        <figcaption>Full test setup with live thermal imaging</figcaption>
+      </figure>
+      <figure class="article-photo">
+        <img loading="lazy" decoding="async" src="../assets/img/projects/polymers/02.jpg" alt="CAD render of the induction heater housing with rocker switch, banana jacks, vented electronics bay, and ceramic plate">
+        <figcaption>Final CAD of the induction heater</figcaption>
+      </figure>
+      <figure class="article-photo">
+        <img loading="lazy" decoding="async" src="../assets/img/projects/polymers/03.jpg" alt="Exploded CAD view showing the ceramic plate, pancake coil housing, electronics bay, base plate, and nylon screws">
+        <figcaption>Exploded view of the assembly</figcaption>
+      </figure>
+      <figure class="article-photo">
+        <img loading="lazy" decoding="async" src="../assets/img/projects/polymers/04.jpg" alt="Hand-wound copper Litz wire pancake coil seated in a printed polycarbonate spiral housing">
+        <figcaption>Hand-wound Litz-wire pancake coil in its polycarbonate housing</figcaption>
+      </figure>
+      <figure class="article-photo">
+        <img loading="lazy" decoding="async" src="../assets/img/projects/polymers/05.jpg" alt="Configuring the FLIR thermal camera above the heater while viewing thermal footage on a laptop">
+        <figcaption>Configuring the thermal camera</figcaption>
+      </figure>
+      <figure class="article-photo">
+        <img loading="lazy" decoding="async" src="../assets/img/projects/polymers/06.jpg" alt="Clear polystyrene sample strip with a single black steel foil receiver across its middle">
+        <figcaption>Single-hinge sample with a steel foil receiver</figcaption>
+      </figure>
+      <figure class="article-photo">
+        <img loading="lazy" decoding="async" src="../assets/img/projects/polymers/07.jpg" alt="Polystyrene sample folded at a single hinge after induction heating">
+        <figcaption>Single-axis fold after heating</figcaption>
+      </figure>
+      <figure class="article-photo">
+        <img loading="lazy" decoding="async" src="../assets/img/projects/polymers/08.jpg" alt="Graph of bend angle and temperature versus time, with temperature rising steadily and bend angle increasing sharply after about 600 seconds">
+        <figcaption>Bend angle and temperature vs. time (18&nbsp;V / 10&nbsp;A run)</figcaption>
+      </figure>
+    </aside>
+  </div>
+
+  <a class="article-back" href="../index.html#projects">← Back to all projects</a>
+</main>
+
+<footer class="sitefooter">
+  <span>Jaron Majors © 2026</span>
+  <a href="../index.html#top">Back to top ↑</a>
+</footer>
+
+<script src="../js/main.js?v=9"></script>
+</body>
+</html>

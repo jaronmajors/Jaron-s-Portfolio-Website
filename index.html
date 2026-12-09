@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body class="has-hero">
 
@@ -224,10 +224,35 @@
     <div class="projects">
 
       <article class="project reveal">
+        <a class="project__link-overlay" href="projects/polymers.html" aria-label="Read the full write-up: Magnetically Actuated Polymers"></a>
+        <div class="project__media">
+          <img loading="lazy" decoding="async" src="assets/img/project-polymers.jpg" alt="Benchtop induction heater next to its programmable DC power supply">
+          <span class="fig">FIG. 01</span>
+        </div>
+        <div class="project__body">
+          <span class="project__tag">Sponsored Project · Cal Poly</span>
+          <h3 class="project__title">Magnetically Actuated Polymers</h3>
+          <p class="project__desc">
+            Designed, built, and verified a benchtop induction heater that folds shape memory
+            polymers along chosen hinge lines. Steel foil strips heat in an alternating magnetic
+            field from a hand-wound Litz-wire pancake coil, and thermal imaging plus an OpenCV
+            bend-angle tracker measured folds of up to 65° along one and two axes.
+          </p>
+          <ul class="project__chips">
+            <li>Induction Heating</li>
+            <li>CAD / 3D Printing</li>
+            <li>Thermal Imaging</li>
+            <li>Python / OpenCV</li>
+          </ul>
+          <span class="project__cta">Read the write-up</span>
+        </div>
+      </article>
+
+      <article class="project reveal">
         <a class="project__link-overlay" href="projects/loading-tool.html" aria-label="Read the full write-up: Leadless Pacemaker Loading Tool"></a>
         <div class="project__media">
           <img loading="lazy" decoding="async" src="assets/img/project-loadingtool.png" alt="AVEIR CSP IDE loading tool prototype with callouts showing latch, ball funnel, and docking cap cradle features">
-          <span class="fig">FIG. 01</span>
+          <span class="fig">FIG. 02</span>
         </div>
         <div class="project__body">
           <span class="project__tag">Abbott CRM · R&amp;D Intern</span>
@@ -253,7 +278,7 @@
         <a class="project__link-overlay" href="projects/fatigue.html" aria-label="Read the full write-up: Braided Body Fatigue Characterization"></a>
         <div class="project__media">
           <img loading="lazy" decoding="async" src="assets/img/project-fatigue.png" alt="Bend fatigue test setup and fracture micrographs of a braided pacemaker lead body">
-          <span class="fig">FIG. 02</span>
+          <span class="fig">FIG. 03</span>
         </div>
         <div class="project__body">
           <span class="project__tag">Abbott CRM · Co-op</span>
@@ -278,7 +303,7 @@
         <a class="project__link-overlay" href="projects/tensile.html" aria-label="Read the full write-up: Braided Body Tensile Pull Testing"></a>
         <div class="project__media">
           <img loading="lazy" decoding="async" src="assets/img/project-tensile.png" alt="Diagram of braided body test conditions showing undamaged control, 25 percent fracture depth, and 50 percent fracture depth">
-          <span class="fig">FIG. 03</span>
+          <span class="fig">FIG. 04</span>
         </div>
         <div class="project__body">
           <span class="project__tag">Abbott CRM · Co-op</span>
@@ -303,7 +328,7 @@
         <a class="project__link-overlay" href="projects/lleap.html" aria-label="Read the full write-up: Lower Limb Exoskeleton Assist Project (LLEAP)"></a>
         <div class="project__media">
           <img loading="lazy" decoding="async" src="assets/img/project-lleap.jpg" alt="Prototype exoskeleton suspended in a bench test rig, showing hip actuators, structural frame, and soft-goods harness">
-          <span class="fig">FIG. 04</span>
+          <span class="fig">FIG. 05</span>
         </div>
         <div class="project__body">
           <span class="project__tag">Cal Poly LLEAP · Structures Lead</span>
@@ -369,6 +394,6 @@
   <a href="#personal"><span class="tab-num">03</span>Personal</a>
 </nav>
 
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>

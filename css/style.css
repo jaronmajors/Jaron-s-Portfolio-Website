@@ -1083,6 +1083,7 @@ body.has-hero .titleblock.is-stuck{
 }
 .article-section p{ font-size:15.5px; color:var(--ink); max-width:70ch; }
 .article-list{ display:flex; flex-direction:column; gap:10px; }
+.article-list + p{ margin-top:14px; }
 .article-list li{
   font-size:14.5px;
   color:var(--ink);
