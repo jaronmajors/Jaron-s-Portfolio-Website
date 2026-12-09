@@ -324,23 +324,6 @@ body.has-hero .titleblock.is-stuck{
   .hero__inner{ display:block; }
 }
 
-.hero__eyebrow{
-  font-family:var(--font-mono);
-  font-size:11px;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--muted);
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:0 0 clamp(20px, 3vw, 32px);
-}
-.hero__sheet{
-  color:var(--blue);
-  border:1px solid var(--blue);
-  padding:3px 8px;
-  border-radius:2px;
-}
 .hero__name{
   font-family:var(--font-display);
   font-weight:700;
