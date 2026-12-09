@@ -551,7 +551,7 @@ body.has-hero .titleblock.is-stuck{
 }
 .about__photo{
   flex:none;
-  width:clamp(132px, 30vw, 172px);
+  width:clamp(200px, 42vw, 260px);
   aspect-ratio:1/1;
   margin:0;
   overflow:hidden;
